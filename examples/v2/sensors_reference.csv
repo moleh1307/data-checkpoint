@@ -1,0 +1,9 @@
+site,sensor_id,reading
+north,R1,2
+south,R1,3
+north,R2,4
+south,R2,5
+north,R3,2
+south,R3,3
+north,R4,4
+south,R4,5

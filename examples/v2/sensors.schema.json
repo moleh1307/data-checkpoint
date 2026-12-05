@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "columns": {
+    "site": {"type": "text", "required": true},
+    "sensor_id": {"type": "text", "required": true},
+    "reading": {"type": "decimal", "required": true},
+    "status": {"type": "text", "required": true},
+    "installed": {"type": "date"},
+    "inspected": {"type": "date"}
+  },
+  "rules": [
+    {"id": "sensor_key", "op": "unique", "columns": ["site", "sensor_id"]},
+    {"id": "allowed_status", "op": "enum", "column": "status", "values": ["ok", "maintenance"]},
+    {"id": "reading_range", "op": "range", "column": "reading", "min": "0", "max": "40"},
+    {"id": "installation_order", "op": "compare", "left": "installed", "right": "inspected", "relation": "<="},
+    {"id": "reading_outlier", "op": "anomaly", "column": "reading", "threshold": "6", "min_rows": 8},
+    {"id": "reading_drift", "op": "drift", "column": "reading", "threshold": "3", "min_rows": 8}
+  ]
+}

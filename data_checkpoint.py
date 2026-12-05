@@ -10,8 +10,10 @@ from datetime import date
 from decimal import Decimal
 from html import escape
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from typing import TextIO
+
+from checkpoint_v2.cli import add_arguments, run_audit
+from checkpoint_v2.inputs import write_report
 
 
 @dataclass(frozen=True)
@@ -267,19 +269,6 @@ def audit_csv(source: TextIO) -> str:
     return render_report(profile, data.record_count, verified, needs_review, skipped)
 
 
-def write_report(destination: Path, report: str) -> None:
-    temp = NamedTemporaryFile(
-        mode="w", encoding="utf-8", newline="\n", dir=destination.parent, delete=False
-    )
-    temp_path = Path(temp.name)
-    try:
-        with temp:
-            temp.write(report)
-        temp_path.replace(destination)
-    finally:
-        temp_path.unlink(missing_ok=True)
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m data_checkpoint",
@@ -290,9 +279,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     demo.set_defaults(source=Path(__file__).with_name("demo_orders.csv"))
     check = commands.add_parser("check", help="Check a local orders CSV.")
     check.add_argument("source", type=Path, help="Path to the input CSV.")
+    audit = commands.add_parser("audit", help="Run the v2 bounded CSV quality workflow.")
+    add_arguments(audit)
     for command in (demo, check):
         command.add_argument("--report", type=Path, required=True, help="Markdown output path.")
     args = parser.parse_args(argv)
+    if args.command == "audit":
+        return run_audit(args)
 
     try:
         if args.report.exists() and args.source.samefile(args.report):

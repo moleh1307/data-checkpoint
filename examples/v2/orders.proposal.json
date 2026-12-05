@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "proposals": [
+    {
+      "id": "proposal.total_balance",
+      "op": "balance",
+      "target": "total",
+      "factors": ["quantity", "unit_price"],
+      "subtract": ["discount"],
+      "tolerance": "0.01"
+    }
+  ]
+}
