@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "columns": {
+    "shop": {"type": "text", "required": true},
+    "order_id": {"type": "text", "required": true},
+    "order_date": {"type": "date", "required": true},
+    "quantity": {"type": "integer"},
+    "unit_price": {"type": "decimal"},
+    "discount": {"type": "decimal"},
+    "total": {"type": "decimal"},
+    "amount": {"type": "decimal"}
+  },
+  "rules": [
+    {"id": "order_key", "op": "unique", "columns": ["shop", "order_id"]},
+    {"id": "positive_quantity", "op": "range", "column": "quantity", "min": "1"}
+  ]
+}

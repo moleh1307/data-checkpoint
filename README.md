@@ -1,38 +1,49 @@
 # Data Checkpoint
 
-Data Checkpoint checks an orders CSV and prepares an evidence-backed Markdown report for human review. It runs offline with Python 3.10 or later and uses only the standard library.
+Data Checkpoint profiles a CSV, selects bounded checks, independently verifies findings, and writes a report for human review. It runs offline on Python 3.10 or later with the standard library.
 
-## Run the demo
+## Quick start
 
-Run the demo from the repository root.
-
-```sh
-python -m data_checkpoint demo --report report.md
-```
-
-The command reads the bundled synthetic `demo_orders.csv` and writes `report.md`. It reports one missing required value, one duplicate order ID group, one invalid date, and one out-of-range amount. Record numbers start at 1 after the header and exclude empty lines.
-
-## Workflow
-
-1. Profile the CSV for row counts, columns, missing values, and candidate keys.
-2. Use the profile and the declared schema to route work to a fixed set of specialist checks for required fields, duplicate keys, date formats, and numeric ranges. Each check returns candidate findings with row and column references.
-3. Independently recompute each finding from the source rows using deterministic rules. Flag failed verification and skipped rules for human review.
-4. Write a short Markdown report with verified findings, affected counts, and any items that need a decision. Read the input CSV without modifying it.
-
-## Check an orders CSV
+Run from the repository root.
 
 ```sh
-python -m data_checkpoint check orders.csv --report report.md
+python -m data_checkpoint audit examples/v2/orders.csv \
+  --schema examples/v2/orders.schema.json --report report.md
 ```
 
-Use a comma-separated UTF-8 CSV with a header. The fixed schema requires a nonempty, unique `order_id`, a calendar date in `YYYY-MM-DD` format for `order_date`, and a plain decimal `amount` from 0 to 10,000 inclusive. Checks trim surrounding whitespace. Additional columns are profiled.
+Use `--format json` for the versioned structured report. Omit `--schema` for generic profiling and optional hypotheses. The default planner runs offline. To inspect a model-generated proposal, use `--planner proposal --proposal examples/v2/orders.proposal.json`. This reads local structured JSON.
 
-The report separates verified findings from items that need human review. Missing columns cause the corresponding checks to be listed for review. A malformed CSV produces an error and preserves any existing report. Successful runs replace the selected report file and preserve the source CSV.
+## Compare the examples
 
-## Tests
+| Synthetic input | Result |
+| --- | --- |
+| `orders.csv` with legacy `check` | Zero findings from the original required-field, key, date, and amount checks. |
+| `orders.csv` with v2 `audit` | The five preview records support quantity × unit price − discount. Full verification finds the mismatch at record 7, order A007, under that hypothesis. |
+| `ambiguous_orders.csv` with the base schema | The planner asks whether tax and shipping belong in the total, even though the preview fits the simpler formula. |
+| `ambiguous_orders.csv` with `adjusted_orders.schema.json` | The declared formula includes tax and shipping. Verification confirms one violation at record 7, order B007. |
+| `sensors.csv` with `sensors_reference.csv` | The unrelated example verifies a composite duplicate group, enum, range and date violations, an outlier, and dataset drift. |
 
 ```sh
-python -m unittest -v
+python -m data_checkpoint audit examples/v2/ambiguous_orders.csv \
+  --schema examples/v2/adjusted_orders.schema.json --format json --report adjusted.json
+
+python -m data_checkpoint audit examples/v2/sensors.csv \
+  --schema examples/v2/sensors.schema.json --reference examples/v2/sensors_reference.csv \
+  --report sensors.md
 ```
 
-The tests cover the four expected demo findings and their records, byte-identical reports across repeated runs, a clean CSV with zero findings, and the handling of unverified candidates and missing columns.
+See the [checked sample reports](examples/v2/reports/) and the [architecture and supported-case matrix](docs/audit-v2.md).
+
+## Report status
+
+`audit` exits with 0 for a complete run, 1 for an incomplete run that needs review, and 2 for input, configuration, or output errors. Confirmed findings and hypothesis-only candidates appear separately. Incomplete runs preserve existing reports. An input error leaves the report path untouched.
+
+## Legacy commands and tests
+
+```sh
+python -m data_checkpoint demo --report legacy-demo.md
+python -m data_checkpoint check orders.csv --report legacy-check.md
+python -B -m unittest -v
+```
+
+The original synthetic demo still reports one missing value, one duplicate key group, one invalid date, and one out-of-range amount. The legacy `check` command uses the fixed `order_id`, `order_date`, and `amount` schema and an inclusive amount range of 0 to 10,000.

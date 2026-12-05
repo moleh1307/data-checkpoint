@@ -1,0 +1,832 @@
+{
+  "profile": {
+    "columns": [
+      {
+        "blank": 0,
+        "candidate_key": true,
+        "column": "amount",
+        "distinct_nonmissing": 8,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": false,
+        "column": "discount",
+        "distinct_nonmissing": 5,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": true,
+        "column": "order_date",
+        "distinct_nonmissing": 8,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": true,
+        "column": "order_id",
+        "distinct_nonmissing": 8,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": false,
+        "column": "quantity",
+        "distinct_nonmissing": 5,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": false,
+        "column": "shipping",
+        "distinct_nonmissing": 3,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": false,
+        "column": "shop",
+        "distinct_nonmissing": 2,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": false,
+        "column": "tax",
+        "distinct_nonmissing": 2,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": true,
+        "column": "total",
+        "distinct_nonmissing": 8,
+        "sentinel": 0
+      },
+      {
+        "blank": 0,
+        "candidate_key": true,
+        "column": "unit_price",
+        "distinct_nonmissing": 8,
+        "sentinel": 0
+      }
+    ],
+    "delimiter": "comma",
+    "preview_records": 5,
+    "records": 8
+  },
+  "reference_profile": null,
+  "requested_planner": "offline",
+  "results": [
+    {
+      "assumption": null,
+      "columns": [
+        "shop",
+        "order_id"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "unique",
+      "origin": "declared",
+      "parameters": {},
+      "reason": "full_source_agreement",
+      "rule_id": "order_key",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "quantity"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "range",
+      "origin": "declared",
+      "parameters": {
+        "max": null,
+        "min": "1"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "positive_quantity",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "order_date"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "required",
+      "origin": "declared",
+      "parameters": {},
+      "reason": "full_source_agreement",
+      "rule_id": "schema.required.03",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "order_id"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "required",
+      "origin": "declared",
+      "parameters": {},
+      "reason": "full_source_agreement",
+      "rule_id": "schema.required.04",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "shop"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "required",
+      "origin": "declared",
+      "parameters": {},
+      "reason": "full_source_agreement",
+      "rule_id": "schema.required.06",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "amount"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "declared",
+      "parameters": {
+        "type": "decimal"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "schema.type.01",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "discount"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "declared",
+      "parameters": {
+        "type": "decimal"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "schema.type.02",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "order_date"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "declared",
+      "parameters": {
+        "type": "date"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "schema.type.03",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "quantity"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "declared",
+      "parameters": {
+        "type": "integer"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "schema.type.05",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "total"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "declared",
+      "parameters": {
+        "type": "decimal"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "schema.type.07",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": null,
+      "columns": [
+        "unit_price"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "declared",
+      "parameters": {
+        "type": "decimal"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "schema.type.08",
+      "status": "clean",
+      "support": null,
+      "version": 1
+    },
+    {
+      "assumption": "total may equal quantity × unit_price − discount within 0.01.",
+      "columns": [
+        "total",
+        "quantity",
+        "unit_price",
+        "discount"
+      ],
+      "counts": null,
+      "evidence": [],
+      "operation": "balance",
+      "origin": "hypothesis",
+      "parameters": {
+        "add": [],
+        "factors": [
+          "quantity",
+          "unit_price"
+        ],
+        "subtract": [
+          "discount"
+        ],
+        "target": "total",
+        "tolerance": "0.01"
+      },
+      "reason": "ambiguous_balance",
+      "rule_id": "inferred.total_balance",
+      "status": "abstained",
+      "support": {
+        "eligible_records": 5,
+        "matching_records": 5,
+        "preview_records": 5
+      },
+      "version": 1
+    },
+    {
+      "assumption": "Nonmissing values may follow the decimal type.",
+      "columns": [
+        "shipping"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "hypothesis",
+      "parameters": {
+        "type": "decimal"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "inferred.type.02",
+      "status": "clean",
+      "support": {
+        "eligible_records": 5,
+        "matching_records": 5,
+        "preview_records": 5
+      },
+      "version": 1
+    },
+    {
+      "assumption": "Nonmissing values may follow the decimal type.",
+      "columns": [
+        "tax"
+      ],
+      "counts": {
+        "dataset_violations": 0,
+        "duplicate_groups": 0,
+        "eligible_records": 8,
+        "omitted_evidence": 0,
+        "reference_eligible_records": null,
+        "violating_records": 0
+      },
+      "evidence": [],
+      "operation": "type",
+      "origin": "hypothesis",
+      "parameters": {
+        "type": "decimal"
+      },
+      "reason": "full_source_agreement",
+      "rule_id": "inferred.type.03",
+      "status": "clean",
+      "support": {
+        "eligible_records": 5,
+        "matching_records": 5,
+        "preview_records": 5
+      },
+      "version": 1
+    }
+  ],
+  "review": [
+    {
+      "code": "ambiguous_balance",
+      "question": "Does the total include tax, shipping, fees, or other adjustments? Declare the intended formula.",
+      "rule_id": "inferred.total_balance"
+    }
+  ],
+  "status": "complete",
+  "trace": [
+    {
+      "attempt": null,
+      "outcome": "accepted",
+      "reason": "input_csv",
+      "remaining_passes": null,
+      "rule_id": null,
+      "stage": "ingest"
+    },
+    {
+      "attempt": null,
+      "outcome": "completed",
+      "reason": "full_bounded_profile",
+      "remaining_passes": null,
+      "rule_id": null,
+      "stage": "profile"
+    },
+    {
+      "attempt": 1,
+      "outcome": "attempt",
+      "reason": "offline",
+      "remaining_passes": null,
+      "rule_id": null,
+      "stage": "plan"
+    },
+    {
+      "attempt": 1,
+      "outcome": "accepted",
+      "reason": "offline",
+      "remaining_passes": null,
+      "rule_id": null,
+      "stage": "plan"
+    },
+    {
+      "attempt": null,
+      "outcome": "abstained",
+      "reason": "ambiguous_balance",
+      "remaining_passes": null,
+      "rule_id": "inferred.total_balance",
+      "stage": "plan"
+    },
+    {
+      "attempt": null,
+      "outcome": "accepted_hypothesis",
+      "reason": "preview_support",
+      "remaining_passes": null,
+      "rule_id": "inferred.type.02",
+      "stage": "plan"
+    },
+    {
+      "attempt": null,
+      "outcome": "accepted_hypothesis",
+      "reason": "preview_support",
+      "remaining_passes": null,
+      "rule_id": "inferred.type.03",
+      "stage": "plan"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "unique",
+      "remaining_passes": 191,
+      "rule_id": "order_key",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "order_key",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 190,
+      "rule_id": "order_key",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "range",
+      "remaining_passes": 189,
+      "rule_id": "positive_quantity",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "positive_quantity",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 188,
+      "rule_id": "positive_quantity",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "required",
+      "remaining_passes": 187,
+      "rule_id": "schema.required.03",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.required.03",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 186,
+      "rule_id": "schema.required.03",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "required",
+      "remaining_passes": 185,
+      "rule_id": "schema.required.04",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.required.04",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 184,
+      "rule_id": "schema.required.04",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "required",
+      "remaining_passes": 183,
+      "rule_id": "schema.required.06",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.required.06",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 182,
+      "rule_id": "schema.required.06",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 181,
+      "rule_id": "schema.type.01",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.type.01",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 180,
+      "rule_id": "schema.type.01",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 179,
+      "rule_id": "schema.type.02",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.type.02",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 178,
+      "rule_id": "schema.type.02",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 177,
+      "rule_id": "schema.type.03",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.type.03",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 176,
+      "rule_id": "schema.type.03",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 175,
+      "rule_id": "schema.type.05",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.type.05",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 174,
+      "rule_id": "schema.type.05",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 173,
+      "rule_id": "schema.type.07",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.type.07",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 172,
+      "rule_id": "schema.type.07",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 171,
+      "rule_id": "schema.type.08",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "schema.type.08",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 170,
+      "rule_id": "schema.type.08",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 169,
+      "rule_id": "inferred.type.02",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "inferred.type.02",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 168,
+      "rule_id": "inferred.type.02",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "scheduled",
+      "reason": "type",
+      "remaining_passes": 167,
+      "rule_id": "inferred.type.03",
+      "stage": "route"
+    },
+    {
+      "attempt": null,
+      "outcome": "proposed",
+      "reason": "full_source_candidate",
+      "remaining_passes": null,
+      "rule_id": "inferred.type.03",
+      "stage": "validate"
+    },
+    {
+      "attempt": null,
+      "outcome": "matched",
+      "reason": "full_source_agreement",
+      "remaining_passes": 166,
+      "rule_id": "inferred.type.03",
+      "stage": "verify"
+    },
+    {
+      "attempt": null,
+      "outcome": "complete",
+      "reason": "assessment_finished",
+      "remaining_passes": null,
+      "rule_id": null,
+      "stage": "report"
+    }
+  ],
+  "used_planner": "offline",
+  "version": 2
+}
